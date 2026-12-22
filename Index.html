@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fa'iza Aminu Wallet</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f5f7f5;
+    color: #222;
+}
+header {
+    background: white;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h2 {
+    color: #079447;
+    font-size: 21px;
+}
+.container {
+    padding: 20px;
+    max-width: 500px;
+    margin: auto;
+}
+.balance-card {
+    background: #079447;
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+.balance-card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+.balance-card h1 {
+    font-size: 34px;
+    margin-top: 12px;
+}
+.actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.action {
+    flex: 1;
+    background: white;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 14px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px #0000000c;
+}
+.action span {
+    font-size: 27px;
+    color: #079447;
+    display: block;
+    margin-bottom: 8px;
+}
+.action strong {
+    color: #079447;
+}
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+.section h3 {
+    margin-bottom: 18px;
+}
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+input:focus, select:focus {
+    border-color: #079447;
+}
+button.main {
+    width: 100%;
+    padding: 15px;
+    background: #079447;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 18px;
+    cursor: pointer;
+}
+button.main:disabled {
+    opacity: .5;
+}
+.hidden {
+    display: none;
+}
+.account-name {
+    background: #e9f8ef;
+    padding: 14px;
+    color: #079447;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+.receipt {
+    text-align: center;
+}
+.receipt h2 {
+    color: #079447;
+    margin-bottom: 12px;
+}
+.receipt p {
+    margin: 13px 0;
+    text-align: left;
+}
+.receipt strong {
+    float: right;
+}
+.badge {
+    background: #fff3cd;
+    color: #856404;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    padding: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h2>FA'IZA WALLET</h2>
+    <span>●</span>
+</header>
+<div class="container">
+    <div class="balance-card">
+        <p>Available Balance</p>
+        <h1 id="balance">₦44,000.00</h1>
+        <p style="margin-top:12px;">Wallet Account</p>
+    </div>
+    <div class="actions">
+        <button class="action" onclick="showTransfer()">
+            <span>↗</span>
+            <strong>Transfer</strong>
+        </button>
+        <button class="action" onclick="showReceived()">
+            <span>↓</span>
+            <strong>Received</strong>
+        </button>
+    </div>
+    <div class="section hidden" id="transferSection">
+        <h3>Transfer Money</h3>
+        <label>Account Number</label>
+        <input type="text" id="account" maxlength="10"
+        inputmode="numeric" placeholder="Enter 10-digit account number">
+        <label>Select Bank</label>
+        <select id="bank">
+            <option value="">Select Bank</option>
+            <option>OPay</option>
+            <option>PalmPay</option>
+            <option>Moniepoint</option>
+            <option>MoMo PSB</option>
+        </select>
+        <div id="nameBox" class="account-name hidden">
+            Account Name: Fa'iza Aminu
+        </div>
+        <label>Amount (₦)</label>
+        <input type="number" id="amount" min="1"
+        placeholder="Enter amount">
+        <label>Transaction PIN</label>
+        <input type="password" id="pin" maxlength="4"
+        inputmode="numeric" placeholder="Enter PIN">
+        <button class="main" onclick="transferMoney()">
+            Confirm Transfer
+        </button>
+    </div>
+    <div class="section hidden" id="receivedSection">
+        <h3>Received Money</h3>
+        <p>Received transactions are not connected to a real bank.
+        No funds can be added through this demonstration.</p>
+    </div>
+    <div class="section hidden" id="receiptSection">
+        <div class="receipt" id="receiptContent"></div>
+        <button class="main" onclick="window.print()">Print Receipt</button>
+        <button class="main" onclick="closeReceipt()"
+        style="background:#555;">Close Receipt</button>
+    </div>
+    <div class="section">
+        <h3>Recent Transactions</h3>
+        <div id="history">
+            <p style="color:#888;font-size:14px;">
+                No transactions yet.
+            </p>
+        </div>
+    </div>
+</div>
+<footer>
+    Wallet Demonstration • Not a real banking service
+</footer>
+<script>
+let balance = 44000;
+function updateBalance() {
+    document.getElementById("balance").textContent =
+    "₦" + balance.toLocaleString("en-NG", {
+        minimumFractionDigits: 2
+    });
+}
+function hideSections() {
+    document.getElementById("transferSection").classList.add("hidden");
+    document.getElementById("receivedSection").classList.add("hidden");
+    document.getElementById("receiptSection").classList.add("hidden");
+}
+function showTransfer() {
+    hideSections();
+    document.getElementById("transferSection").classList.remove("hidden");
+}
+function showReceived() {
+    hideSections();
+    document.getElementById("receivedSection").classList.remove("hidden");
+}
+document.getElementById("account").addEventListener("input", checkAccount);
+document.getElementById("bank").addEventListener("change", checkAccount);
+function checkAccount() {
+    let account = document.getElementById("account").value;
+    let bank = document.getElementById("bank").value;
+    let nameBox = document.getElementById("nameBox");
+    if (/^\d{10}$/.test(account) && bank) {
+        nameBox.classList.remove("hidden");
+    } else {
+        nameBox.classList.add("hidden");
+    }
+}
+function transferMoney() {
+    let account = document.getElementById("account").value;
+    let bank = document.getElementById("bank").value;
+    let amount = Number(document.getElementById("amount").value);
+    let pin = document.getElementById("pin").value;
+    if (!/^\d{10}$/.test(account)) {
+        alert("Enter a valid 10-digit account number.");
+        return;
+    }
+    if (!bank) {
+        alert("Please select a bank.");
+        return;
+    }
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Enter a valid amount.");
+        return;
+    }
+    if (amount > balance) {
+        alert("Insufficient balance!");
+        return;
+    }
+    if (pin !== "1122") {
+        alert("Incorrect PIN!");
+        return;
+    }
+    balance -= amount;
+    updateBalance();
+    let now = new Date();
+    let date = now.toLocaleDateString("en-NG");
+    let time = now.toLocaleTimeString("en-NG");
+    let reference = "DEMO" + Date.now();
+    let transaction = {
+        account,
+        bank,
+        amount,
+        date,
+        time,
+        reference
+    };
+    addHistory(transaction);
+    showReceipt(transaction);
+    document.getElementById("account").value = "";
+    document.getElementById("bank").value = "";
+    document.getElementById("amount").value = "";
+    document.getElementById("pin").value = "";
+    document.getElementById("nameBox").classList.add("hidden");
+}
+function addHistory(t) {
+    let history = document.getElementById("history");
+    if (history.querySelector("p")) {
+        history.innerHTML = "";
+    }
+    let item = document.createElement("div");
+    item.className = "transaction";
+    let left = document.createElement("div");
+    let title = document.createElement("strong");
+    title.textContent = "Transfer to Fa'iza Aminu";
+    let date = document.createElement("p");
+    date.textContent = t.date + " " + t.time;
+    left.append(title, date);
+    let right = document.createElement("strong");
+    right.style.color = "#079447";
+    right.textContent = "-₦" + t.amount.toLocaleString("en-NG");
+    item.append(left, right);
+    history.prepend(item);
+}
+function showReceipt(t) {
+    hideSections();
+    let receipt = document.getElementById("receiptContent");
+    receipt.innerHTML = `
+        <span class="badge">SIMULATED TRANSACTION</span>
+        <h2>Transaction Receipt</h2>
+        <h1 style="color:#079447;margin:20px 0;">
+            ₦${t.amount.toLocaleString("en-NG")}
+        </h1>
+        <p>Transaction Status <strong>DEMO ONLY</strong></p>
+        <p>Recipient <strong>Fa'iza Aminu</strong></p>
+        <p>Account Number <strong>${t.account}</strong></p>
+        <p>Bank <strong>${t.bank}</strong></p>
+        <p>Date <strong>${t.date}</strong></p>
+        <p>Time <strong>${t.time}</strong></p>
+        <p>Reference <strong>${t.reference}</strong></p>
+        <p>Remaining Balance <strong>
+        ₦${balance.toLocaleString("en-NG")}</strong></p>
+        <hr style="margin-top:20px;">
+        <p style="text-align:center;color:#888;margin-top:20px;">
+            This is not proof of a real bank transfer.
+        </p>
+    `;
+    document.getElementById("receiptSection").classList.remove("hidden");
+}
+function closeReceipt() {
+    document.getElementById("receiptSection").classList.add("hidden");
+}
+updateBalance();
+</script>
+</body>
+</html>
