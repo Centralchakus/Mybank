@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fa'iza Aminu Wallet</title>
+<title>WellGo Bank</title>
 <style>
 * {
     box-sizing: border-box;
@@ -12,39 +12,58 @@
     font-family: Arial, sans-serif;
 }
 body {
-    background: #f5f7f5;
-    color: #222;
+    background: #f5f8f6;
+    color: #202820;
 }
 header {
     background: white;
-    padding: 22px;
+    padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 1px solid #eee;
 }
-header h2 {
-    color: #079447;
-    font-size: 21px;
+.logo {
+    color: #078c4a;
+    font-size: 23px;
+    font-weight: bold;
 }
 .container {
-    padding: 20px;
-    max-width: 500px;
+    max-width: 480px;
     margin: auto;
+    padding: 20px;
+}
+.screen {
+    display: none;
+}
+.active {
+    display: block;
 }
 .balance-card {
-    background: #079447;
+    background: #078c4a;
     color: white;
-    padding: 28px;
-    border-radius: 18px;
-    margin-bottom: 25px;
+    padding: 25px;
+    border-radius: 17px;
+    margin-bottom: 22px;
 }
 .balance-card p {
     font-size: 14px;
-    opacity: 0.9;
 }
-.balance-card h1 {
-    font-size: 34px;
+.balance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: 12px;
+}
+.balance-row h1 {
+    font-size: 31px;
+}
+.eye {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
 }
 .actions {
     display: flex;
@@ -53,221 +72,395 @@ header h2 {
 }
 .action {
     flex: 1;
-    background: white;
     padding: 22px 10px;
-    text-align: center;
-    border-radius: 14px;
-    cursor: pointer;
+    background: white;
     border: none;
-    box-shadow: 0 2px 8px #0000000c;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #00000008;
 }
 .action span {
-    font-size: 27px;
-    color: #079447;
     display: block;
-    margin-bottom: 8px;
+    color: #078c4a;
+    font-size: 27px;
+    margin-bottom: 9px;
 }
 .action strong {
-    color: #079447;
+    color: #078c4a;
 }
-.section {
+.card {
     background: white;
+    border-radius: 14px;
     padding: 20px;
-    border-radius: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 }
-.section h3 {
-    margin-bottom: 18px;
+h3 {
+    margin-bottom: 20px;
 }
 label {
     display: block;
-    margin: 13px 0 7px;
-    font-size: 14px;
     font-weight: bold;
+    font-size: 14px;
+    margin: 15px 0 8px;
 }
 input, select {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     border: 1px solid #ddd;
     border-radius: 9px;
     font-size: 15px;
     outline: none;
+    background: white;
 }
 input:focus, select:focus {
-    border-color: #079447;
+    border-color: #078c4a;
 }
-button.main {
+.btn {
     width: 100%;
-    padding: 15px;
-    background: #079447;
+    background: #078c4a;
     color: white;
     border: none;
+    padding: 16px;
     border-radius: 9px;
+    margin-top: 20px;
     font-size: 16px;
     font-weight: bold;
-    margin-top: 18px;
     cursor: pointer;
 }
-button.main:disabled {
-    opacity: .5;
+.back {
+    background: #edf5ef;
+    color: #078c4a;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    cursor: pointer;
 }
-.hidden {
+.name-box {
+    background: #e8f7ee;
+    color: #078c4a;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-weight: bold;
     display: none;
 }
-.account-name {
-    background: #e9f8ef;
-    padding: 14px;
-    color: #079447;
-    border-radius: 8px;
-    margin-top: 12px;
-    font-weight: bold;
+.pin-input {
+    text-align: center;
+    letter-spacing: 12px;
+    font-size: 25px;
 }
 .transaction {
     display: flex;
     justify-content: space-between;
-    padding: 15px 0;
+    padding: 17px 0;
     border-bottom: 1px solid #eee;
     font-size: 14px;
+}
+.transaction small {
+    display: block;
+    color: #888;
+    margin-top: 7px;
+}
+.amount {
+    color: #078c4a;
+    font-weight: bold;
 }
 .receipt {
     text-align: center;
 }
 .receipt h2 {
-    color: #079447;
-    margin-bottom: 12px;
+    color: #078c4a;
+    margin-bottom: 15px;
 }
-.receipt p {
-    margin: 13px 0;
+.receipt .total {
+    font-size: 32px;
+    color: #078c4a;
+    margin: 20px 0;
+}
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
     text-align: left;
-}
-.receipt strong {
-    float: right;
+    font-size: 14px;
+    gap: 10px;
 }
 .badge {
-    background: #fff3cd;
-    color: #856404;
-    padding: 7px 12px;
+    display: inline-block;
+    background: #fff1cc;
+    color: #805b00;
+    padding: 8px 12px;
     border-radius: 20px;
     font-size: 12px;
-    display: inline-block;
-    margin-bottom: 15px;
+}
+.nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 5px;
+    box-shadow: 0 -2px 10px #00000008;
+}
+.nav button {
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 13px;
+}
+.nav button span {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: #078c4a;
+}
+.hidden {
+    display: none;
 }
 footer {
     text-align: center;
-    color: #888;
+    padding: 25px 10px 90px;
+    color: #999;
     font-size: 12px;
-    padding: 20px;
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #receiptScreen, #receiptScreen * {
+        visibility: visible;
+    }
+    #receiptScreen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+    #receiptScreen .back,
+    #receiptScreen .btn {
+        display: none;
+    }
 }
 </style>
 </head>
 <body>
 <header>
-    <h2>FA'IZA WALLET</h2>
-    <span>●</span>
+    <div class="logo">WellGo Bank</div>
+    <div style="color:#078c4a;font-size:22px;">●</div>
 </header>
 <div class="container">
+<!-- HOME SCREEN -->
+<section id="homeScreen" class="screen active">
     <div class="balance-card">
         <p>Available Balance</p>
-        <h1 id="balance">₦44,000.00</h1>
-        <p style="margin-top:12px;">Wallet Account</p>
+        <div class="balance-row">
+            <h1 id="balance">₦44,000.00</h1>
+            <button class="eye" onclick="toggleBalance()">
+                <span id="eyeIcon">◉</span>
+            </button>
+        </div>
+        <p style="margin-top:15px;">WellGo Bank Account</p>
     </div>
     <div class="actions">
-        <button class="action" onclick="showTransfer()">
+        <button class="action" onclick="openTransfer()">
             <span>↗</span>
             <strong>Transfer</strong>
         </button>
-        <button class="action" onclick="showReceived()">
+        <button class="action" onclick="openHistory()">
             <span>↓</span>
-            <strong>Received</strong>
+            <strong>Transactions</strong>
         </button>
     </div>
-    <div class="section hidden" id="transferSection">
-        <h3>Transfer Money</h3>
+    <div class="card">
+        <h3>Recent Transactions</h3>
+        <div id="recentTransactions">
+            <p style="color:#999;font-size:14px;">
+                No transactions yet.
+            </p>
+        </div>
+    </div>
+</section>
+<!-- TRANSFER SCREEN -->
+<section id="transferScreen" class="screen">
+    <button class="back" onclick="showScreen('homeScreen')">
+        ← Back
+    </button>
+    <div class="card">
+        <h3>Bank Transfer</h3>
         <label>Account Number</label>
-        <input type="text" id="account" maxlength="10"
-        inputmode="numeric" placeholder="Enter 10-digit account number">
+        <input
+            type="text"
+            id="account"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="Enter 10-digit account number"
+        >
         <label>Select Bank</label>
         <select id="bank">
-            <option value="">Select Bank</option>
+            <option value="">Choose Bank</option>
             <option>OPay</option>
             <option>PalmPay</option>
             <option>Moniepoint</option>
             <option>MoMo PSB</option>
         </select>
-        <div id="nameBox" class="account-name hidden">
+        <div id="nameBox" class="name-box">
             Account Name: Fa'iza Aminu
         </div>
-        <label>Amount (₦)</label>
-        <input type="number" id="amount" min="1"
-        placeholder="Enter amount">
-        <label>Transaction PIN</label>
-        <input type="password" id="pin" maxlength="4"
-        inputmode="numeric" placeholder="Enter PIN">
-        <button class="main" onclick="transferMoney()">
+        <label>Amount</label>
+        <input
+            type="number"
+            id="transferAmount"
+            min="1"
+            placeholder="₦ Enter amount"
+        >
+        <button class="btn" onclick="goToPin()">
+            Next →
+        </button>
+    </div>
+</section>
+<!-- PIN SCREEN -->
+<section id="pinScreen" class="screen">
+    <button class="back" onclick="showScreen('transferScreen')">
+        ← Back
+    </button>
+    <div class="card" style="text-align:center;">
+        <h3>Confirm Transfer</h3>
+        <p style="color:#777;margin-bottom:20px;">
+            Enter your 4-digit transaction PIN.
+        </p>
+        <h2 id="confirmAmount" style="color:#078c4a;margin-bottom:20px;">
+            ₦0.00
+        </h2>
+        <input
+            type="password"
+            id="pin"
+            maxlength="4"
+            inputmode="numeric"
+            class="pin-input"
+            placeholder="••••"
+        >
+        <button class="btn" onclick="completeTransfer()">
             Confirm Transfer
         </button>
     </div>
-    <div class="section hidden" id="receivedSection">
-        <h3>Received Money</h3>
-        <p>Received transactions are not connected to a real bank.
-        No funds can be added through this demonstration.</p>
-    </div>
-    <div class="section hidden" id="receiptSection">
-        <div class="receipt" id="receiptContent"></div>
-        <button class="main" onclick="window.print()">Print Receipt</button>
-        <button class="main" onclick="closeReceipt()"
-        style="background:#555;">Close Receipt</button>
-    </div>
-    <div class="section">
-        <h3>Recent Transactions</h3>
-        <div id="history">
-            <p style="color:#888;font-size:14px;">
-                No transactions yet.
+</section>
+<!-- TRANSACTION HISTORY SCREEN -->
+<section id="historyScreen" class="screen">
+    <button class="back" onclick="showScreen('homeScreen')">
+        ← Back
+    </button>
+    <div class="card">
+        <h3>Transaction History</h3>
+        <div id="fullHistory">
+            <p style="color:#999;">
+                No transaction history available.
             </p>
         </div>
     </div>
+</section>
+<!-- RECEIPT SCREEN -->
+<section id="receiptScreen" class="screen">
+    <button class="back" onclick="showScreen('homeScreen')">
+        ← Back
+    </button>
+    <div class="card receipt">
+        <span class="badge">SIMULATED TRANSACTION</span>
+        <h2 style="margin-top:20px;">WellGo Bank</h2>
+        <p>Transfer Demonstration Receipt</p>
+        <div class="total" id="receiptAmount">₦0.00</div>
+        <div id="receiptDetails"></div>
+        <p style="color:#888;font-size:12px;margin-top:20px;">
+            This is a simulated transaction, not proof of payment.
+        </p>
+        <button class="btn" onclick="window.print()">
+            Print Receipt
+        </button>
+    </div>
+</section>
+</div>
+<!-- BOTTOM NAVIGATION -->
+<div class="nav">
+    <button onclick="showScreen('homeScreen')">
+        <span>⌂</span>
+        Home
+    </button>
+    <button onclick="openTransfer()">
+        <span>↗</span>
+        Transfer
+    </button>
+    <button onclick="openHistory()">
+        <span>▤</span>
+        History
+    </button>
 </div>
 <footer>
-    Wallet Demonstration • Not a real banking service
+    WellGo Bank Wallet Demonstration<br>
+    Not connected to a real financial institution.
 </footer>
 <script>
 let balance = 44000;
-function updateBalance() {
-    document.getElementById("balance").textContent =
-    "₦" + balance.toLocaleString("en-NG", {
-        minimumFractionDigits: 2
+let balanceHidden = false;
+let transactions = [];
+let currentTransfer = {};
+function formatMoney(amount) {
+    return "₦" + amount.toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
 }
-function hideSections() {
-    document.getElementById("transferSection").classList.add("hidden");
-    document.getElementById("receivedSection").classList.add("hidden");
-    document.getElementById("receiptSection").classList.add("hidden");
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo(0, 0);
 }
-function showTransfer() {
-    hideSections();
-    document.getElementById("transferSection").classList.remove("hidden");
+function updateBalance() {
+    document.getElementById("balance").textContent =
+        balanceHidden ? "••••••••" : formatMoney(balance);
 }
-function showReceived() {
-    hideSections();
-    document.getElementById("receivedSection").classList.remove("hidden");
+function toggleBalance() {
+    balanceHidden = !balanceHidden;
+    document.getElementById("eyeIcon").textContent =
+        balanceHidden ? "⊘" : "◉";
+    updateBalance();
 }
-document.getElementById("account").addEventListener("input", checkAccount);
-document.getElementById("bank").addEventListener("change", checkAccount);
+function openTransfer() {
+    showScreen("transferScreen");
+}
+function openHistory() {
+    showScreen("historyScreen");
+    renderHistory();
+}
+// Account name demonstration
 function checkAccount() {
     let account = document.getElementById("account").value;
     let bank = document.getElementById("bank").value;
     let nameBox = document.getElementById("nameBox");
     if (/^\d{10}$/.test(account) && bank) {
-        nameBox.classList.remove("hidden");
+        nameBox.style.display = "block";
     } else {
-        nameBox.classList.add("hidden");
+        nameBox.style.display = "none";
     }
 }
-function transferMoney() {
+document.getElementById("account").addEventListener(
+    "input", checkAccount
+);
+document.getElementById("bank").addEventListener(
+    "change", checkAccount
+);
+// NEXT BUTTON
+function goToPin() {
     let account = document.getElementById("account").value;
     let bank = document.getElementById("bank").value;
-    let amount = Number(document.getElementById("amount").value);
-    let pin = document.getElementById("pin").value;
+    let amount = Number(
+        document.getElementById("transferAmount").value
+    );
     if (!/^\d{10}$/.test(account)) {
         alert("Enter a valid 10-digit account number.");
         return;
@@ -277,85 +470,113 @@ function transferMoney() {
         return;
     }
     if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Enter a valid amount.");
+        alert("Enter a valid transfer amount.");
         return;
     }
     if (amount > balance) {
-        alert("Insufficient balance!");
+        alert("Insufficient balance.");
         return;
     }
-    if (pin !== "1122") {
-        alert("Incorrect PIN!");
-        return;
-    }
-    balance -= amount;
-    updateBalance();
-    let now = new Date();
-    let date = now.toLocaleDateString("en-NG");
-    let time = now.toLocaleTimeString("en-NG");
-    let reference = "DEMO" + Date.now();
-    let transaction = {
-        account,
-        bank,
-        amount,
-        date,
-        time,
-        reference
+    currentTransfer = {
+        account: account,
+        bank: bank,
+        amount: amount,
+        recipient: "Fa'iza Aminu"
     };
-    addHistory(transaction);
-    showReceipt(transaction);
+    document.getElementById("confirmAmount").textContent =
+        formatMoney(amount);
+    document.getElementById("pin").value = "";
+    showScreen("pinScreen");
+}
+// CONFIRM TRANSFER
+function completeTransfer() {
+    let pin = document.getElementById("pin").value;
+    if (pin !== "1122") {
+        alert("Incorrect PIN.");
+        return;
+    }
+    if (currentTransfer.amount > balance) {
+        alert("Insufficient balance.");
+        return;
+    }
+    balance -= currentTransfer.amount;
+    let now = new Date();
+    currentTransfer.date = now.toLocaleDateString("en-NG");
+    currentTransfer.time = now.toLocaleTimeString("en-NG");
+    currentTransfer.reference = "DEMO" + Date.now();
+    currentTransfer.remainingBalance = balance;
+    transactions.unshift({...currentTransfer});
+    updateBalance();
+    renderHistory();
+    displayReceipt(currentTransfer);
     document.getElementById("account").value = "";
     document.getElementById("bank").value = "";
-    document.getElementById("amount").value = "";
-    document.getElementById("pin").value = "";
-    document.getElementById("nameBox").classList.add("hidden");
+    document.getElementById("transferAmount").value = "";
+    document.getElementById("nameBox").style.display = "none";
 }
-function addHistory(t) {
-    let history = document.getElementById("history");
-    if (history.querySelector("p")) {
-        history.innerHTML = "";
+// HISTORY
+function renderHistory() {
+    let html = "";
+    transactions.forEach(t => {
+        html += `
+            <div class="transaction">
+                <div>
+                    <strong>Transfer Demonstration</strong>
+                    <small>${t.date} • ${t.time}</small>
+                    <small>${t.bank}</small>
+                </div>
+                <div class="amount">
+                    -${formatMoney(t.amount)}
+                </div>
+            </div>
+        `;
+    });
+    if (html === "") {
+        html = "<p style='color:#999;'>No transactions yet.</p>";
     }
-    let item = document.createElement("div");
-    item.className = "transaction";
-    let left = document.createElement("div");
-    let title = document.createElement("strong");
-    title.textContent = "Transfer to Fa'iza Aminu";
-    let date = document.createElement("p");
-    date.textContent = t.date + " " + t.time;
-    left.append(title, date);
-    let right = document.createElement("strong");
-    right.style.color = "#079447";
-    right.textContent = "-₦" + t.amount.toLocaleString("en-NG");
-    item.append(left, right);
-    history.prepend(item);
+    document.getElementById("fullHistory").innerHTML = html;
+    document.getElementById("recentTransactions").innerHTML =
+        html;
 }
-function showReceipt(t) {
-    hideSections();
-    let receipt = document.getElementById("receiptContent");
-    receipt.innerHTML = `
-        <span class="badge">SIMULATED TRANSACTION</span>
-        <h2>Transaction Receipt</h2>
-        <h1 style="color:#079447;margin:20px 0;">
-            ₦${t.amount.toLocaleString("en-NG")}
-        </h1>
-        <p>Transaction Status <strong>DEMO ONLY</strong></p>
-        <p>Recipient <strong>Fa'iza Aminu</strong></p>
-        <p>Account Number <strong>${t.account}</strong></p>
-        <p>Bank <strong>${t.bank}</strong></p>
-        <p>Date <strong>${t.date}</strong></p>
-        <p>Time <strong>${t.time}</strong></p>
-        <p>Reference <strong>${t.reference}</strong></p>
-        <p>Remaining Balance <strong>
-        ₦${balance.toLocaleString("en-NG")}</strong></p>
-        <hr style="margin-top:20px;">
-        <p style="text-align:center;color:#888;margin-top:20px;">
-            This is not proof of a real bank transfer.
-        </p>
+// RECEIPT
+function displayReceipt(t) {
+    document.getElementById("receiptAmount").textContent =
+        formatMoney(t.amount);
+    document.getElementById("receiptDetails").innerHTML = `
+        <div class="receipt-line">
+            <span>Status</span>
+            <strong>DEMO ONLY</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Recipient</span>
+            <strong>${t.recipient}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Account Number</span>
+            <strong>${t.account}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Bank</span>
+            <strong>${t.bank}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Date</span>
+            <strong>${t.date}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Time</span>
+            <strong>${t.time}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Reference</span>
+            <strong>${t.reference}</strong>
+        </div>
+        <div class="receipt-line">
+            <span>Remaining Balance</span>
+            <strong>${formatMoney(t.remainingBalance)}</strong>
+        </div>
     `;
-    document.getElementById("receiptSection").classList.remove("hidden");
-}
-function closeReceipt() {
-    document.getElementById("receiptSection").classList.add("hidden");
+    showScreen("receiptScreen");
 }
 updateBalance();
 </script>
